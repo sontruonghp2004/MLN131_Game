@@ -1,91 +1,91 @@
 # 🚁 Helicopter Quiz Runner Game
 
-**Educational game combining action gameplay with quiz questions**
+**Educational game kết hợp hành động và câu hỏi trắc nghiệm về Bầu cử Việt Nam**
 
 ## 🎮 Game Features
 
-- **3 Chapters** with increasing difficulty
-- **15 Quiz Questions** from Vietnamese social studies curriculum
-- **Boss Fights** with advanced questions
-- **5 Random Buffs** system
-- **Enhanced Graphics** with particles and animations
-- **Progressive Difficulty** scaling
+- **3 Chương** với độ khó tăng dần
+- **15 câu hỏi trắc nghiệm** lấy trực tiếp từ chương trình MLN131 – Chủ nghĩa xã hội khoa học (Chương 4)
+- **Boss Fight** với câu hỏi nâng cao (so sánh, thực tiễn, kết luận)
+- **Hệ thống Buff ngẫu nhiên** (5 loại)
+- **Đồ họa nâng cao** với particle, animation rotor và hiệu ứng đặc biệt
+- **Độ khó tiến triển** theo từng chương
 
-## 🎯 How to Play
+## 🎯 Cách chơi
 
-### Controls
+### Điều khiển
 
-- **← → or A/D**: Move between lanes
-- **Ctrl**: Shoot (when buff is active)
+- **← → hoặc A/D**: Di chuyển trực thăng giữa 3 làn đường
+- **Ctrl**: Bắn (khi có buff súng máy)
 
-### Gameplay
+### Cơ chế chơi
 
-1. **Avoid bats** 🦇 - touching them reduces health
-2. **Collect question marks** ❓ to answer quiz questions
-3. **Answer correctly** to get random buffs
-4. **Wrong answers** add +5 seconds penalty
-5. **Complete 5 questions** to fight the chapter boss
-6. **Defeat boss** by answering 5 advanced questions correctly
+1. **Né tránh quái vật** 🦇 – chạm vào sẽ mất máu
+2. **Thu thập dấu hỏi** ❓ để trả lời câu hỏi về bầu cử
+3. **Trả lời đúng** nhận buff ngẫu nhiên
+4. **Trả lời sai** bị phạt +5 giây
+5. **Trả lời đủ 5 câu** sẽ vào trận đấu Boss của chương
+6. **Đánh bại Boss** bằng cách trả lời đúng 5 câu hỏi nâng cao
 
-### Buffs Available
+### Buff có sẵn
 
-- 🔫 **Shooting ability** - can destroy bats
-- ❤️ **Heal +1 HP** - restore health
-- 💖 **Heal +3 HP** - full restore
-- ⏱️ **-10 seconds** - reduce timer
-- 🛡️ **Shield** - protect from next damage
+- 🔫 **Súng máy** – bắn tiêu diệt quái vật
+- ❤️ **Hồi máu +1** – phục hồi 1 máu
+- 💖 **Hồi máu +3** – phục hồi toàn bộ
+- ⏱️ **Giảm 10 giây** – rút ngắn thời gian
+- 🛡️ **Khiên bảo vệ** – miễn nhiễm 1 lần sát thương
 
-## 📚 Educational Content
+## 📚 Nội dung giáo dục (Theo chương trình MLN131 – Chương 4)
 
-### Chapter 1: Globalization & Social Structure
+### Chương 1: Khái niệm và nguyên tắc bầu cử XHCN
 
-- GDP growth and export markets
-- Service sector contribution
-- Digital economy impact
-- Social class evolution
+- Khái niệm bầu cử là hình thức dân chủ trực tiếp
+- 4 nguyên tắc nền tảng: Phổ thông – Bình đẳng – Trực tiếp – Bỏ phiếu kín
+- Cơ sở pháp lý: Hiến pháp 2013 và Luật Bầu cử 2015
 
-### Chapter 2: Class Alliance
+### Chương 2: Quyền bầu cử và ứng cử của công dân Việt Nam
 
-- Worker-Farmer-Intellectual alliance
-- Workforce adaptation challenges
-- Agricultural digital transformation
-- Business community integration
+- Quyền bầu cử (18 tuổi) và quyền ứng cử (21 tuổi)
+- Tự ứng cử và được giới thiệu
+- Các trường hợp bị hạn chế quyền ứng cử
+- Hiến định tại Điều 27 Hiến pháp 2013
 
-### Chapter 3: Social Stratification
+### Chương 3: Quy trình tổ chức, vai trò và ý nghĩa của bầu cử
 
-- Income inequality statistics
-- Poverty rates and demographics
-- IT sector wages
-- Social policy solutions
+- 6 bước quy trình bầu cử (công bố – hiệp thương – vận động – bỏ phiếu…)
+- Vai trò của bầu cử trong dân chủ XHCN
+- Ý nghĩa chính trị – pháp lý – xã hội
+- Thực tiễn và thành tựu (tỷ lệ tham gia 99%, Quốc hội khóa XV…)
+- So sánh bầu cử XHCN và bầu cử tư sản
 
-## 🎨 Technical Features
+## 🎨 Tính năng kỹ thuật
 
 - **HTML5 Canvas** rendering
-- **Gradient graphics** and particle effects
-- **Responsive UI** with sidebar information
-- **Pause system** for important events
-- **Progressive difficulty** scaling
-- **Clean state management**
+- **Đồ họa gradient + particle effect** (đặc biệt khi trả lời đúng/sai)
+- **Giao diện responsive** với sidebar thông tin
+- **Hệ thống pause** cho sự kiện quan trọng
+- **Quản lý trạng thái sạch** và tiến trình game mượt mà
 
-## 🚀 Play Online
+## 🚀 Chơi ngay
 
-## 📊 Game Statistics
+## 📊 Thông số game
 
-- **Total Questions:** 30 (15 regular + 15 advanced)
-- **Chapters:** 3 unique environments
-- **Boss Types:** 3 with different attack patterns
-- **Difficulty Levels:** Progressive scaling
-- **Visual Effects:** Enhanced graphics with particles
+- **Tổng số câu hỏi:** 30 (15 câu thường + 15 câu nâng cao)
+- **Số chương:** 3 chương với môi trường và quái vật riêng
+- **Loại Boss:** 3 loại với cơ chế tấn công khác nhau
+- **Độ khó:** Tăng dần theo chương
+- **Hiệu ứng hình ảnh:** Particle, animation rotor, laser, khiên...
 
-## 🏆 Victory Conditions
+## 🏆 Điều kiện chiến thắng
 
-Complete all 3 chapters by:
+Hoàn thành cả 3 chương bằng cách:
 
-1. Answering 5 regular questions per chapter
-2. Defeating each chapter's boss (5 advanced questions)
-3. Managing health and time efficiently
-4. Utilizing buffs strategically
+1. Trả lời đúng 5 câu hỏi thường của mỗi chương
+2. Đánh bại Boss của từng chương (5 câu hỏi nâng cao)
+3. Quản lý máu và thời gian hiệu quả
+4. Sử dụng buff chiến lược
 
 ---
 
-_Educational game project for MLN131 course - combines entertainment with learning for enhanced knowledge retention._
+**Dự án game giáo dục cho môn MLN131 – Chủ nghĩa xã hội khoa học (Chương 4)**  
+Kết hợp giải trí và học tập giúp sinh viên ghi nhớ sâu sắc hơn về **"Bầu cử ở Việt Nam – Quyền làm chủ của nhân dân"**.
