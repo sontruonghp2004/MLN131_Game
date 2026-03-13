@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLN131 Quiz</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #87CEEB, #98D8E8);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+        }
+        
+        .game-wrapper {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        #gameContainer {
+            position: relative;
+            border: 3px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+        }
+        
+        #gameCanvas {
+            background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 50%, #B0E0E6 100%);
+            display: block;
+        }
+        
+        .sidebar {
+            background: rgba(0,0,0,0.8);
+            border: 2px solid #fff;
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            min-width: 250px;
+        }
+        
+        .ui-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .ui-section h3 {
+            margin: 0 0 10px 0;
+            color: #FFD700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .buff-item {
+            background: rgba(0,255,0,0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border: 1px solid #00ff00;
+        }
+        
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 8px;
+            margin: 3px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            font-size: 12px;
+            border-left: 3px solid #FFD700;
+        }
+        
+        .history-icon {
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .history-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        #quizModal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #FFD700;
+            display: none;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        #quizModal h3 {
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #333;
+            border: 2px solid #555;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background: #555;
+            border-color: #FFD700;
+        }
+        
+        #startScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        #startButton {
+            padding: 15px 30px;
+            font-size: 20px;
+            background: #FFD700;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        #startButton:hover {
+            background: #FFF;
+        }
+        
+        #bossHealthBar {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 20px;
+            background: #333;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        #bossHealth {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ff8844);
+            border-radius: 8px;
+            transition: width 0.3s;
+        }
+        
+        #bossName {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #FFD700;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            display: none;
+        }
+        #pauseModal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.95);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            border: 3px solid #FFD700;
+            display: none;
+            text-align: center;
+            z-index: 1001;
+        }
+        
+        .continue-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #FFD700;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        
+        .continue-btn:hover {
+            background: #FFF;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper">
+        <div id="gameContainer">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div id="pauseModal">
+                <h2 id="pauseTitle">Game Paused</h2>
+                <p id="pauseMessage">Thông báo</p>
+                <button class="continue-btn" onclick="continuGame()">Tiếp tục</button>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="ui-section">
+                <h3>🎮 Trạng thái</h3>
+                <div class="stat-item">
+                    <span>Thời gian:</span>
+                    <span id="timer">0:00</span>
+                </div>
+                <div class="stat-item">
+                    <span>Chương:</span>
+                    <span id="chapter">1</span>
+                </div>
+                <div class="stat-item">
+                    <span>Máu:</span>
+                    <span id="hearts">❤️❤️❤️</span>
+                </div>
+            </div>
+            
+            <div class="ui-section">
+                <h3>💪 Buffs</h3>
+                <div id="buffContainer">
+                    <div id="shootBuff" class="buff-item" style="display: none;">🔫 Có thể bắn</div>
+                    <div id="shield" class="buff-item" style="display: none;">🛡️ Khiên bảo vệ</div>
+                </div>
+                <div id="noBuffs" style="color: #999; font-style: italic;">Chưa có buff nào</div>
+            </div>
+            
+            <div class="ui-section" id="bossSection" style="display: none;">
+                <h3>👹 Boss Fight</h3>
+                <div id="bossName" style="color: #ff3333; font-weight: bold; font-size: 18px; text-align: center; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">Boss Name</div>
+                <div style="background: linear-gradient(45deg, #1a1a1a, #333); border: 2px solid #666; border-radius: 15px; padding: 5px; box-shadow: inset 0 0 10px rgba(0,0,0,0.8);">
+                    <div style="background: #000; border-radius: 10px; padding: 2px; position: relative; overflow: hidden;">
+                        <div id="bossHealthBar" style="background: linear-gradient(90deg, #ff0000, #ff4444, #ff6666); height: 25px; border-radius: 8px; transition: width 0.5s ease; width: 100%; position: relative; box-shadow: 0 0 15px rgba(255,0,0,0.6);"></div>
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%); border-radius: 8px; animation: shine 2s infinite;"></div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 8px; font-size: 14px; font-weight: bold; color: #ff6666;">
+                    <span id="bossHealthText">5/5 HP</span>
+                </div>
+            </div>
+            
+            <div class="ui-section">
+                <h3>📈 Lịch sử chơi</h3>
+                <div id="historyList" style="max-height: 200px; overflow-y: auto;">
+                    <div style="color: #999; font-style: italic; text-align: center;">Chưa có lịch sử</div>
+                </div>
+            </div>
+            
+            <div class="ui-section">
+                <h3>🎯 Điều khiển</h3>
+                <div style="font-size: 12px; line-height: 1.6;">
+                    <div>← → hoặc A/D: Di chuyển</div>
+                    <div>Ctrl: Bắn (khi có buff)</div>
+                    <div>Tránh dơi 🦇</div>
+                    <div>Thu thập dấu ? để quiz</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+        <div id="quizModal">
+            <h3 id="quizQuestion"></h3>
+            <div id="quizOptions"></div>
+            <div id="quizFeedback" style="margin-top: 15px; font-weight: bold;"></div>
+        </div>
+        
+        <div id="startScreen">
+            <h1>🏃‍♀️ MLN131 QUIZ 🏃‍♀️</h1>
+            <p>Điều khiển cô gái chạy qua 3 chương với các câu hỏi quiz!</p>
+            <p>• Sử dụng A/D hoặc ← → để di chuyển</p>
+            <p>• Ctrl để bắn (khi có buff)</p>
+            <p>• Tránh dơi, thu thập dấu ? để trả lời quiz</p>
+            <p>• Đánh bại 3 boss để hoàn thành game!</p>
+             <p>• Liên hệ với nhóm sau khi hoàn thành để tính thời gian!</p>
+            <button id="startButton">BẮT ĐẦU CHƠI</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
